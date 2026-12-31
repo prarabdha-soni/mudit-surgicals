@@ -64,10 +64,13 @@ Don't use GitHub Pages. [Its rules](https://docs.github.com/en/pages/getting-sta
 
 ## QR code
 
-`qr/shop-qr.png` and `qr/shop-qr.svg` were made before the shop moved to gloww.in, so they may still open the claude.ai copy. Scan one to check. A printed code can't be changed, so make a new one for gloww.in before printing more:
+`qr/shop-qr.png` and `qr/shop-qr.svg` open https://gloww.in. The earlier code, from before 31 Dec 2026, opens the claude.ai copy instead, so replace any printed copies of it when you can.
+
+A printed code can't be changed, so make a new one if the address ever changes:
 
 ```
 npx qrcode -e Q -w 1200 -o qr/shop-qr.png "https://gloww.in"
+npx qrcode -e Q -t svg -o qr/shop-qr.svg "https://gloww.in"
 ```
 
 Add `#knee` to the address to open a shelf, or `#d07` to open one product. The names are the `id` values in `products.js`.

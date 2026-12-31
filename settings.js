@@ -4,11 +4,10 @@ const SHOP = {
   phone: '9636383475',      // turns on every call button
   whatsapp: '9636383475',   // orders and customer details arrive here
   /* TODO: replace these examples with the real details, then put them in the quotes below.
-       address:    'Shop 4, Main Road, Talwandi, Kota 324005'
-       licence:    as printed on the drug licence or MD-42 certificate
+       licence:   as printed on the drug licence or MD-42 certificate
        gstin:      '08ABCDE1234F1Z5'   (15 characters, Rajasthan starts with 08)
        complaints: 'Mudit Soni, 9636383475'   (name and number)              */
-  address: '',
+  address: 'Shop 4, Main Road, Talwandi, Kota 324005',
   licence: '',              // drug licence or MD-42 number
   gstin: '',
   complaints: '',           // name and number for customer complaints

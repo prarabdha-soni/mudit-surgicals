@@ -2,7 +2,11 @@
 
 Online shop for Mudit Surgicals, Kota. It lists 194 Tynor orthopaedic products with their MRP and Tynor's size chart. Customers pick what they need, fill in their address and send the order on WhatsApp. They pay by cash or UPI when it arrives.
 
-**Live shop:** https://claude.ai/artifact/6oQ7hoNpRnMTV8Nut7z9df
+**Live shop:** https://gloww.in
+
+Vercel publishes the shop from this repo's `main` branch. Every push to `main` is live on gloww.in within a minute or two.
+
+A copy also runs at https://claude.ai/artifact/6oQ7hoNpRnMTV8Nut7z9df. It doesn't follow `main`: it changes only when it is republished from Claude.
 
 It is plain HTML, CSS and JavaScript. There is no build step, server or database. To run it, open `index.html` in a browser.
 
@@ -46,28 +50,24 @@ The page can't see whether the customer pressed Send, so it asks them. Nothing i
 - **Licence, GSTIN and shop address:** fill them in `settings.js` and they appear in the footer.
 - **New product:** add a line to `products.js` and a photo at `img/<id>.webp` (5:6 portrait, about 520 px wide).
 
-Then run the check:
+Then run the check, and push to `main` to put the change live:
 
 ```
 node tools/check.mjs
 ```
 
-## Put it on your own address
+## Hosting
 
-Cloudflare Pages works well for this:
-
-1. In Cloudflare, open Workers & Pages and connect this GitHub repo.
-2. Leave the build command empty and set the output directory to `/`.
-3. Deploy, then add your own domain.
+The shop is on Vercel, connected to this GitHub repo, with gloww.in as its domain. There is no build command: Vercel serves the files as they are. To change the domain or see past deploys, open the project in Vercel.
 
 Don't use GitHub Pages. [Its rules](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) don't allow online shops.
 
 ## QR code
 
-`qr/shop-qr.png` and `qr/shop-qr.svg` open the live shop. A printed code can't be changed, so make a new one when the address changes:
+`qr/shop-qr.png` and `qr/shop-qr.svg` were made before the shop moved to gloww.in, so they may still open the claude.ai copy. Scan one to check. A printed code can't be changed, so make a new one for gloww.in before printing more:
 
 ```
-npx qrcode -e Q -w 1200 -o qr/shop-qr.png "https://your-new-address"
+npx qrcode -e Q -w 1200 -o qr/shop-qr.png "https://gloww.in"
 ```
 
 Add `#knee` to the address to open a shelf, or `#d07` to open one product. The names are the `id` values in `products.js`.
